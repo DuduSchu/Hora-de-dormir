@@ -91,8 +91,10 @@ python3 ferramentas/validar.py      # confere se está tudo certo
 
 As mudanças de cada versão estão no [histórico](CHANGELOG.md).
 
-## Licença
+## Direitos de uso
 
-[MIT](LICENSE): pode usar, modificar e compartilhar, mantendo o crédito. O desenho e o som são próprios do projeto.
+© 2026 DuduSchu. Todos os direitos reservados.
+
+Você pode baixar e usar no seu próprio jogo. Para compartilhar cópias ou versões modificadas, peça autorização ao autor. O desenho e o som são próprios do projeto.
 
 Não é um produto oficial do Minecraft. Não foi aprovado pela Mojang ou pela Microsoft, nem é associado a elas.
