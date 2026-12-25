@@ -12,5 +12,5 @@ function hora_de_dormir:chuva
 execute if score #noite hdd.tempo matches 1 if score #era_noite hdd.tempo matches 0 run scoreboard players reset * hdd.avisos
 scoreboard players operation #era_noite hdd.tempo = #noite hdd.tempo
 
-# De noite, avisa quem está no mundo normal (no Nether e no End a cama explode).
-execute if score #noite hdd.tempo matches 1 as @a at @s if dimension minecraft:overworld run function hora_de_dormir:avisar
+# De noite, avisa quem está acordado e no mundo normal (no Nether e no End a cama explode).
+execute if score #noite hdd.tempo matches 1 as @a[nbt={SleepTimer:0s}] at @s if dimension minecraft:overworld run function hora_de_dormir:avisar
