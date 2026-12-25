@@ -1,0 +1,7 @@
+# Mantém o fim de linha igual em qualquer sistema, para o .zip sair sempre idêntico
+* text=auto eol=lf
+*.png binary
+*.gif binary
+*.ogg binary
+*.mp4 binary
+*.zip binary
