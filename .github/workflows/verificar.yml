@@ -1,0 +1,13 @@
+# Confere o pacote automaticamente a cada mudança enviada ao GitHub
+name: Verificar pacote
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read      # só leitura: não altera nada no repositório
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 ferramentas/validar.py

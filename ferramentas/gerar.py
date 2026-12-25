@@ -2,6 +2,7 @@
 """Desenha a placa e monta dist/HoraDeDormir.zip.
 Uso: python3 ferramentas/gerar.py   (precisa do Pillow: pip install pillow)
 Só rode isto se quiser mudar o desenho; para jogar, basta o .zip pronto."""
+import random
 import zipfile
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -85,6 +86,27 @@ def quadro(aceso):
     return im
 
 
+def capa(placa):
+    """Imagem de apresentação do GitHub (1280x640): a placa sobre um céu noturno."""
+    ceu = Image.new("RGB", (160, 80), "#0b1030")
+    d = ImageDraw.Draw(ceu)
+    for y in range(80):                                   # céu clareando perto do horizonte
+        d.line([0, y, 159, y], fill=(11 + y // 4, 16 + y // 5, 48 + y // 2))
+    sorte = random.Random(7)                              # sempre as mesmas estrelas
+    for _ in range(70):
+        d.point([sorte.randrange(160), sorte.randrange(62)], fill=sorte.choice(["#ffffff", "#aab4e8", "#6d78b8"]))
+    d.rectangle([132, 8, 143, 19], fill="#e8ecf5")        # lua quadrada
+    d.rectangle([135, 11, 137, 13], fill="#c3cadb")
+    d.rectangle([139, 15, 141, 16], fill="#c3cadb")
+    for x in range(0, 160, 8):                            # chão em blocos
+        topo = 68 + sorte.randrange(3) * 2
+        d.rectangle([x, topo, x + 7, 79], fill="#1d2b1a")
+        d.rectangle([x, topo, x + 7, topo + 1], fill="#2f4a27")
+    ceu = ceu.resize((1280, 640), Image.NEAREST)
+    ceu.paste(placa.convert("RGB").resize((960, 192), Image.NEAREST), (160, 224))
+    return ceu
+
+
 def main():
     TEXTURAS.mkdir(parents=True, exist_ok=True)
     quadros = [quadro(True), quadro(False)]
@@ -95,6 +117,8 @@ def main():
 
     icone = quadros[0].crop((4, 0, 68, 64)).resize((128, 128), Image.NEAREST)
     icone.save(PACOTE / "pack.png")
+
+    capa(quadros[0]).save(RAIZ / "docs/capa.png", optimize=True)
 
     (RAIZ / "dist").mkdir(exist_ok=True)
     with zipfile.ZipFile(RAIZ / "dist/HoraDeDormir.zip", "w", zipfile.ZIP_DEFLATED) as z:
