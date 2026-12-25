@@ -1,6 +1,6 @@
 # Hora de Dormir
 
-Placa de aviso que **pisca no canto superior direito** quando anoitece no Minecraft Java. Sem mod: só recursos oficiais do jogo. Testado na **26.4.1**.
+Placa de aviso que **pisca no canto superior direito** quando anoitece no Minecraft Java, com um canto de grilo. Sem mod: só recursos oficiais do jogo. Testado na **26.4.1**.
 
 ![Demonstração](docs/demonstracao.gif)
 
@@ -10,7 +10,7 @@ Baixe [`dist/HoraDeDormir.zip`](dist/HoraDeDormir.zip) e **não descompacte**. O
 
 | Parte | O que faz | Onde colocar |
 |---|---|---|
-| Pacote de recursos | O desenho da placa | `.minecraft/resourcepacks/` (uma vez só) |
+| Pacote de recursos | O desenho da placa e o som | `.minecraft/resourcepacks/` (uma vez só) |
 | Pacote de dados | Percebe que anoiteceu | `.minecraft/saves/NOME_DO_MUNDO/datapacks/` (em cada mundo) |
 
 1. Faça uma cópia da pasta do seu mundo antes (backup).
@@ -25,6 +25,7 @@ Para conferir na hora, em um mundo com comandos liberados: `/function hora_de_do
 
 - Avisa quando a cama passa a funcionar: hora 12542 do jogo, ou 12010 com chuva.
 - A placa aparece 4 vezes, por cerca de 30 segundos no total, e para. Se amanhecer (ou você dormir), para antes.
+- Um grilo canta junto com a placa. O volume segue **Opções > Música e sons > Ambiente**.
 - Só avisa no mundo normal. No Nether e no End a cama explode; ao voltar de lá à noite, o aviso aparece.
 - Funciona no modo sobrevivência, sem liberar comandos.
 - Em servidor de outra pessoa, só funciona se o dono instalar o pacote de dados.
@@ -40,6 +41,8 @@ Para conferir na hora, em um mundo com comandos liberados: `/function hora_de_do
 | Quero mudar | Arquivo |
 |---|---|
 | Desenho e texto | `ferramentas/gerar.py` |
+| Som do grilo e volume | `ferramentas/gerar_som.py` |
+| Tirar o som | Apagar a linha `playsound` em `pacote/data/hora_de_dormir/function/mostrar.mcfunction` |
 | Velocidade do pisca | `frametime` em `pacote/assets/hora_de_dormir/textures/item/placa.png.mcmeta` (20 = 1 segundo) |
 | Horário do aviso | `pacote/data/hora_de_dormir/function/verificar.mcfunction` |
 | Quantas vezes aparece | `pacote/data/hora_de_dormir/function/avisar.mcfunction` |
