@@ -1,0 +1,15 @@
+{
+  "gui_light": "front",
+  "textures": { "placa": "hora_de_dormir:item/placa", "particle": "hora_de_dormir:item/placa" },
+  "elements": [
+    {
+      "from": [-12, 0, 8],
+      "to": [28, 16, 8],
+      "shade": false,
+      "faces": { "south": { "uv": [0, 0, 16, 16], "texture": "#placa" } }
+    }
+  ],
+  "display": {
+    "gui": { "translation": [64, -16, 0], "scale": [4, 4, 4] }
+  }
+}

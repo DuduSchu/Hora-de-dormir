@@ -1,0 +1,5 @@
+{
+  "criteria": {
+    "nunca": { "trigger": "minecraft:impossible" }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "parent": "hora_de_dormir:raiz",
+  "display": {
+    "icon": {
+      "id": "minecraft:red_bed",
+      "components": { "minecraft:item_model": "hora_de_dormir:placa" }
+    },
+    "title": "Hora de dormir!",
+    "description": "Anoiteceu: já dá para usar a cama.",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "anoiteceu": { "trigger": "minecraft:impossible" }
+  }
+}
