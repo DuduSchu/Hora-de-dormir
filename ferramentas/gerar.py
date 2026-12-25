@@ -33,7 +33,7 @@ def texto(d, x, y, frase, cor, esc):
                 for i, p in enumerate(linha):
                     if p == "#":
                         d.rectangle([x + i * esc, y + j * esc, x + (i + 1) * esc - 1, y + (j + 1) * esc - 1], fill=cor)
-        x += 6 * esc if letra != " " else 4 * esc
+        x += 6 * esc if letra != " " else 3 * esc
 
 
 def triangulo(d, cx, topo, altura, meia_base, cor):
@@ -52,12 +52,12 @@ def zzz(d, x, y, n, cor):
 
 
 def quadro(aceso):
-    """Um quadro da animação, 160x64 (1 pixel = 1 pixel de interface)."""
-    im = Image.new("RGBA", (160, 64), PRETO)
+    """Um quadro da animação, 320x64 (2 pixels = 1 pixel de interface, ou seja, 160x32 na tela)."""
+    im = Image.new("RGBA", (320, 64), PRETO)
     d = ImageDraw.Draw(im)
     borda, fundo, tinta = (VERMELHO, AMARELO, PRETO) if aceso else (AMARELO, VERMELHO, BRANCO)
-    d.rectangle([0, 0, 159, 63], outline=borda)
-    d.rectangle([1, 1, 158, 62], outline=borda)
+    d.rectangle([0, 0, 319, 63], outline=borda)
+    d.rectangle([1, 1, 318, 62], outline=borda)
 
     # Placa de trânsito triangular
     cx = 36
@@ -81,15 +81,14 @@ def quadro(aceso):
     zzz(d, 35, 21, 3, tinta)
 
     cor = AMARELO if aceso else BRANCO
-    texto(d, 77, 12, "HORA DE", cor, 2)
-    texto(d, 77, 36, "DORMIR", cor, 2)
+    texto(d, 76, 22, "HORA DE DORMIR", cor, 3)
     return im
 
 
 def main():
     TEXTURAS.mkdir(parents=True, exist_ok=True)
     quadros = [quadro(True), quadro(False)]
-    folha = Image.new("RGBA", (160, 128))
+    folha = Image.new("RGBA", (320, 128))
     for i, q in enumerate(quadros):
         folha.paste(q, (0, 64 * i))
     folha.save(TEXTURAS / "placa.png")
