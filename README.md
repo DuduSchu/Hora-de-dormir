@@ -6,7 +6,7 @@
 
 Feito só com recursos oficiais do jogo: não é mod e não precisa de Fabric, Forge nem NeoForge.
 
-### [⬇ Baixar HoraDeDormir.zip](https://github.com/DuduSchu/Hora-de-dormir-/raw/HEAD/dist/HoraDeDormir.zip)
+### [⬇ Baixar HoraDeDormir.zip](https://github.com/DuduSchu/Hora-de-dormir/raw/HEAD/dist/HoraDeDormir.zip)
 
 | Jogo | Versão testada | Onde funciona |
 |---|---|---|
